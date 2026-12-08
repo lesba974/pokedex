@@ -9,4 +9,11 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('pokedex');
+
+  protected readonly apiUrl = 'https://pokeapi.co/api/v2';
+
+  constructor() {
+    console.log(this.apiUrl);
+  }
+  
 }
