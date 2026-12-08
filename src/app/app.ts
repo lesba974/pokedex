@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { environment } from '../environments/environment';
+import { PokemonList } from './pokemon-list/pokemon-list';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, PokemonList],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

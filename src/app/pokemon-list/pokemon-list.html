@@ -1,0 +1,15 @@
+@if (pokemons.isLoading()) {
+  <p>Chargement…</p>
+} @else if (pokemons.error()) {
+  <p class="error">Impossible de charger les Pokémon. Vérifiez votre connexion.</p>
+} @else if (pokemons.hasValue()) {
+  <ul class="grid">
+    @for (p of pokemons.value(); track p.id) {
+      <li class="card">
+        <img [src]="p.image" [alt]="p.name" width="96" height="96" loading="lazy" />
+        <span class="id">{{ formatId(p.id) }}</span>
+        <span class="name">{{ p.name }}</span>
+      </li>
+    }
+  </ul>
+}
