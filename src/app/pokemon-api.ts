@@ -30,7 +30,7 @@ export async function getPokemonList(signal?: AbortSignal): Promise<Pokemon[]> {
     return {
       id,
       name: p.name,
-      image: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`,
+      image: spriteUrl(id),
       types: [],
       height: 0,
       weight: 0,
@@ -59,4 +59,12 @@ export async function getPokemon(name: string, signal?: AbortSignal): Promise<Po
     weight: data.weight / 10,
     stats: data.stats.map((s: any) => ({ name: s.stat.name, value: s.base_stat })),
   };
+}
+
+export function formatId(id: number): string {
+  return '#' + String(id).padStart(3, '0');
+}
+
+export function spriteUrl(id: number): string {
+  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 }

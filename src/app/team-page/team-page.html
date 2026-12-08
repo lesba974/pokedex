@@ -1,0 +1,18 @@
+<h2>Mon équipe ({{ team.count() }}/{{ max }})</h2>
+
+@if (team.count() === 0) {
+  <p>Votre équipe est vide. <a routerLink="/">Choisissez des Pokémon dans la liste.</a></p>
+} @else {
+  <ul class="grid">
+    @for (m of team.members(); track m.id) {
+      <li class="card">
+        <a [routerLink]="['/pokemon', m.name]">
+          <img [src]="m.image" [alt]="m.name" width="96" height="96" />
+          <span class="id">{{ formatId(m.id) }}</span>
+          <span class="name">{{ m.name }}</span>
+        </a>
+        <button (click)="team.remove(m.id)">Retirer</button>
+      </li>
+    }
+  </ul>
+}

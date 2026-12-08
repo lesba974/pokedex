@@ -1,6 +1,7 @@
-import { Component, computed, input, resource } from '@angular/core';
+import { Component, computed, input, resource, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { getPokemon, PokemonNotFoundError } from '../pokemon-api';
+import { formatId, getPokemon, PokemonNotFoundError } from '../pokemon-api';
+import { TeamService } from '../team.service';
 
 @Component({
   selector: 'app-pokemon-page',
@@ -20,7 +21,7 @@ export class PokemonPage {
     () => this.pokemon.error() instanceof PokemonNotFoundError,
   );
 
-  protected formatId(id: number): string {
-    return '#' + String(id).padStart(3, '0');
-  }
+  protected readonly formatId = formatId;
+
+  protected readonly team = inject(TeamService);
 }

@@ -1,5 +1,5 @@
 import { Component, resource } from '@angular/core';
-import { getPokemonList } from '../pokemon-api';
+import { formatId, getPokemonList } from '../pokemon-api';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -13,7 +13,5 @@ export class PokemonList {
     loader: ({ abortSignal }) => getPokemonList(abortSignal),
   });
 
-  protected formatId(id: number): string {
-    return '#' + String(id).padStart(3, '0');
-  }
+  protected readonly formatId = formatId;
 }

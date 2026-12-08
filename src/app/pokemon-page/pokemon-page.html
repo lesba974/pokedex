@@ -14,6 +14,14 @@
       <span class="id">{{ formatId(p.id) }}</span> {{ p.name }}
     </h2>
 
+    @if (team.has(p.id)) {
+      <button (click)="team.remove(p.id)">Retirer de l'équipe</button>
+    } @else if (team.isFull()) {
+      <button disabled>Équipe complète</button>
+    } @else {
+      <button (click)="team.add(p)">Ajouter à l'équipe</button>
+    }
+
     <ul class="types">
       @for (type of p.types; track type) {
         <li>{{ type }}</li>

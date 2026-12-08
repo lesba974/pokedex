@@ -1,10 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { environment } from '../environments/environment';
-import { PokemonList } from './pokemon-list/pokemon-list';
+import { Component, signal, inject } from '@angular/core';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { TeamService } from './team.service';
 
 @Component({
-  imports: [RouterOutlet, PokemonList],
+  imports: [RouterOutlet, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -12,7 +11,5 @@ import { PokemonList } from './pokemon-list/pokemon-list';
 export class App {
   protected readonly title = signal('pokedex');
 
-  constructor() {
-    console.log(environment.apiUrl);
-  }
+  protected readonly team = inject(TeamService);
 }
