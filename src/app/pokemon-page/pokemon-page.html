@@ -1,0 +1,34 @@
+<a routerLink="/">← Retour à la liste</a>
+
+@if (pokemon.isLoading()) {
+  <p>Chargement…</p>
+} @else if (notFound()) {
+  <p>Ce Pokémon n'existe pas.</p>
+} @else if (pokemon.error()) {
+  <p class="error">Impossible de charger ce Pokémon.</p>
+} @else if (pokemon.hasValue()) {
+  @let p = pokemon.value();
+  <article>
+    <img [src]="p.image" [alt]="p.name" width="300" height="300" />
+    <h2>
+      <span class="id">{{ formatId(p.id) }}</span> {{ p.name }}
+    </h2>
+
+    <ul class="types">
+      @for (type of p.types; track type) {
+        <li>{{ type }}</li>
+      }
+    </ul>
+
+    <p>Taille : {{ p.height }} m · Poids : {{ p.weight }} kg</p>
+
+    <table>
+      @for (stat of p.stats; track stat.name) {
+        <tr>
+          <th>{{ stat.name }}</th>
+          <td>{{ stat.value }}</td>
+        </tr>
+      }
+    </table>
+  </article>
+}

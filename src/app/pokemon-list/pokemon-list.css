@@ -13,6 +13,14 @@
   border: 1px solid #ddd;
   border-radius: 8px;
 }
-.id { color: #888; font-size: 0.9rem; }
-.name { text-transform: capitalize; font-weight: bold; } 
-.error { color: #c00; }
+.id {
+  color: #888;
+  font-size: 0.9rem;
+}
+.name {
+  text-transform: capitalize;
+  font-weight: bold;
+}
+.error {
+  color: #c00;
+}

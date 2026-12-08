@@ -1,3 +1,5 @@
+<h1>Pokédex</h1>
+
 @if (pokemons.isLoading()) {
   <p>Chargement…</p>
 } @else if (pokemons.error()) {
@@ -6,7 +8,9 @@
   <ul class="grid">
     @for (p of pokemons.value(); track p.id) {
       <li class="card">
-        <img [src]="p.image" [alt]="p.name" width="96" height="96" loading="lazy" />
+        <a [routerLink]="['/pokemon', p.name]">
+          <img [src]="p.image" [alt]="p.name" width="96" height="96" loading="lazy" />
+        </a>
         <span class="id">{{ formatId(p.id) }}</span>
         <span class="name">{{ p.name }}</span>
       </li>

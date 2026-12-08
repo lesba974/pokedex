@@ -1,0 +1,26 @@
+h2 {
+  text-transform: capitalize;
+}
+.id {
+  color: #888;
+}
+.types {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+.types li {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #eee;
+  text-transform: capitalize;
+}
+th {
+  text-align: left;
+  padding-right: 1rem;
+  text-transform: capitalize;
+}
+.error {
+  color: #c00;
+}
