@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { environment } from '../environments/environment';
 
 @Component({
   imports: [RouterOutlet],
@@ -10,10 +11,8 @@ import { RouterOutlet } from '@angular/router';
 export class App {
   protected readonly title = signal('pokedex');
 
-  protected readonly apiUrl = 'https://pokeapi.co/api/v2';
-
   constructor() {
-    console.log(this.apiUrl);
+    console.log(environment.apiUrl);
   }
   
 }
