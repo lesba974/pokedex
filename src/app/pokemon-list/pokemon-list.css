@@ -24,3 +24,9 @@
 .error {
   color: #c00;
 }
+input[type='search'] {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+}

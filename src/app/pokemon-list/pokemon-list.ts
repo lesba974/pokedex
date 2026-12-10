@@ -1,4 +1,4 @@
-import { Component, resource } from '@angular/core';
+import { Component, resource, signal, computed } from '@angular/core';
 import { formatId, getPokemonList } from '../pokemon-api';
 import { RouterLink } from '@angular/router';
 
@@ -14,4 +14,12 @@ export class PokemonList {
   });
 
   protected readonly formatId = formatId;
+
+  protected readonly query = signal('');
+
+  protected readonly filtered = computed(() => {
+    if (!this.pokemons.hasValue()) return [];
+    const q = this.query().trim().toLowerCase();
+    return this.pokemons.value().filter((p) => p.name.includes(q));
+  });
 }
