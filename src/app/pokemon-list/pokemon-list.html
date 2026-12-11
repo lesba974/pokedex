@@ -20,6 +20,9 @@
         </a>
         <span class="id">{{ formatId(p.id) }}</span>
         <span class="name">{{ p.name }}</span>
+        @if (team.has(p.id)) {
+          <span class="badge">Dans l'équipe</span>
+        }
       </li>
     } @empty {
       <p>Aucun Pokémon ne correspond à « {{ query() }} ».</p>

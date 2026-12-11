@@ -1,5 +1,6 @@
-import { Component, resource, signal, computed } from '@angular/core';
+import { Component, resource, signal, computed, inject } from '@angular/core';
 import { formatId, getPokemonList } from '../pokemon-api';
+import { TeamService } from '../team.service';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -22,4 +23,6 @@ export class PokemonList {
     const q = this.query().trim().toLowerCase();
     return this.pokemons.value().filter((p) => p.name.includes(q));
   });
+
+  protected readonly team = inject(TeamService);
 }

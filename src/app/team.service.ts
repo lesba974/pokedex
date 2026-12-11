@@ -1,4 +1,4 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal, effect } from '@angular/core';
 import { Pokemon, spriteUrl } from './pokemon-api';
 
 export interface TeamMember {
@@ -11,7 +11,7 @@ export const TEAM_MAX = 6;
 
 @Injectable({ providedIn: 'root' })
 export class TeamService {
-  private readonly _members = signal<TeamMember[]>([]);
+  private readonly _members = signal<TeamMember[]>(this.load());
 
   readonly members = this._members.asReadonly();
   readonly count = computed(() => this._members().length);
@@ -31,5 +31,17 @@ export class TeamService {
 
   remove(id: number): void {
     this._members.update((members) => members.filter((m) => m.id !== id));
+  }
+
+  constructor() {
+    effect(() => localStorage.setItem('team', JSON.stringify(this._members())));
+  }
+
+  private load(): TeamMember[] {
+    try {
+      return JSON.parse(localStorage.getItem('team') ?? '[]');
+    } catch {
+      return [];
+    }
   }
 }
