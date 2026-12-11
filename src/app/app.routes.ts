@@ -5,8 +5,8 @@ import { PokemonList } from './pokemon-list/pokemon-list';
 import { TeamPage } from './team-page/team-page';
 
 export const routes: Routes = [
-  { path: '', component: PokemonList },
+  { path: '', component: PokemonList, title: 'Pokédex' },
   { path: 'pokemon/:name', component: PokemonPage },
-  { path: 'equipe', component: TeamPage },
-  { path: '**', component: NotFound },
+  { path: 'equipe', component: TeamPage, title: 'Mon équipe · Pokédex' },
+  { path: '**', component: NotFound, title: 'Page introuvable · Pokédex' },
 ];

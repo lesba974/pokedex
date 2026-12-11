@@ -11,7 +11,8 @@
   <article>
     <img [src]="p.image" [alt]="p.name" width="300" height="300" />
     <h2>
-      <span class="id">{{ formatId(p.id) }}</span> {{ p.name }}
+      <span class="id">{{ formatId(p.id) }}</span>
+      {{ species.hasValue() ? species.value().frenchName : p.name }}
     </h2>
 
     @if (team.has(p.id)) {
@@ -28,6 +29,10 @@
       }
     </ul>
 
+    @if (species.hasValue() && species.value().description) {
+      <p class="description">{{ species.value().description }}</p>
+    }
+
     <p>Taille : {{ p.height }} m · Poids : {{ p.weight }} kg</p>
 
     <table>
@@ -38,5 +43,14 @@
         </tr>
       }
     </table>
+
+    <nav class="prev-next">
+      @if (p.id > 1) {
+        <a [routerLink]="['/pokemon', p.id - 1]">← {{ formatId(p.id - 1) }}</a>
+      }
+      @if (maxId > p.id) {
+        <a class="next" [routerLink]="['/pokemon', p.id + 1]">{{ formatId(p.id + 1) }} →</a>
+      }
+    </nav>
   </article>
 }

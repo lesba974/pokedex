@@ -24,3 +24,15 @@ th {
 .error {
   color: #c00;
 }
+.description {
+  font-style: italic;
+  max-width: 40rem;
+}
+.prev-next {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+.prev-next .next {
+  margin-left: auto;
+}

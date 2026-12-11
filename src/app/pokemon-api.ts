@@ -1,6 +1,13 @@
 import { environment } from '../environments/environment';
 
+export const MAX_ID = 151;
+
 export class PokemonNotFoundError extends Error {}
+
+export interface Species {
+  frenchName: string;
+  description: string;
+}
 
 export interface Pokemon {
   id: number;
@@ -67,4 +74,20 @@ export function formatId(id: number): string {
 
 export function spriteUrl(id: number): string {
   return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+}
+
+export async function getSpecies(name: string, signal?: AbortSignal): Promise<Species> {
+  const response = await fetch(`${environment.apiUrl}/pokemon-species/${name.toLowerCase()}`, {
+    signal,
+  });
+  if (!response.ok) {
+    throw new Error(`Erreur HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+  const frenchName = data.names.find((n: any) => n.language.name === 'fr')?.name ?? data.name;
+  const entry = data.flavor_text_entries.find((e: any) => e.language.name === 'fr');
+  const description = entry ? entry.flavor_text.replace(/[\n\f]/g, ' ') : '';
+
+  return { frenchName, description };
 }
